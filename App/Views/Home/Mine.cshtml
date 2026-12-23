@@ -1,0 +1,8 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Мои жалобы"; }
+<h1>Мои жалобы</h1><p>Здесь видны обращения из этого браузера.</p>
+@if(!Model.Any()){<p class="empty">Жалоб пока нет. <a href="/">К публикациям</a></p>}
+@foreach(var c in Model){
+<article class="post"><small>@c.id / @c.title</small><h3>@c.body</h3>
+<strong>@(c.status=="Решена"?"Модерация завершена":c.status)</strong>
+@if(c.choice!=null){<p>Решение модератора «@c.choice»</p>}</article>}

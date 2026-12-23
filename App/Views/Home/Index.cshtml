@@ -1,0 +1,13 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Публикации"; }
+<h1>Публикации</h1>
+<form class="inline search" method="get" action="/"><input name="q" value="@ViewBag.Q" placeholder="Текст, автор или номер" aria-label="Поиск"><button>Найти</button></form>
+@if(!Model.Any()){<p class="empty">Ничего не нашлось. <a href="/">Показать все</a></p>}
+<section class="feed">
+@foreach(var p in Model){
+<article class="post"><small>@p.id / @p.kind</small><h3>@p.body</h3><span>@@@p.author</span>
+<details><summary>Пожаловаться</summary>
+<form action="/report" method="post" asp-antiforgery="true" class="stack"><input type="hidden" name="post" value="@p.id">
+<label>Причина<select name="reason">@foreach(var r in ViewBag.Reasons){<option value="@r.id">@r.title</option>}</select></label>
+<button>Отправить жалобу</button></form></details></article>}
+</section>

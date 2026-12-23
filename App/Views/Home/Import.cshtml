@@ -1,0 +1,8 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Импорт"; }
+<div class="intro"><div><h1>Импорт Excel</h1><p>variant05.xlsx / Новые строки дополнят базу. Действующие привязки IP сохранятся.</p></div>
+<form action="/import" method="post" asp-antiforgery="true"><button>Повторить импорт</button></form></div>
+@foreach(var b in Model){
+<article class="post"><small>Загрузка № @b.id / @b.stamp МСК</small>
+<h2>Добавлено @b.added &nbsp; Пропущено @b.skipped &nbsp; Ошибок @b.errors.Length</h2>
+@foreach(var error in b.errors){<p class="error">@error</p>}</article>}

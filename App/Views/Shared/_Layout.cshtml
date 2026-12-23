@@ -1,0 +1,23 @@
+@{
+    bool admin=Context.Items["admin"] is true;
+    string page=Context.Request.Path.Value??"/";
+    var menu=admin ? new[]{("/queue","Очередь"),("/review","Перепроверка"),("/import","Импорт"),("/access","Доступ"),("/audit","Журнал")}
+        : new[]{("/","Публикации"),("/mine","Мои жалобы")};
+}
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewBag.Title / Сигнал</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+</head><body>
+<header><div class="wrap bar">
+<a class="logo" href="/"><i></i>сигнал</a>
+<nav>@foreach(var (url,name) in menu){<a class="@(url==page?"current":"")" href="@url">@name</a>}</nav>
+<span class="identity">@(admin?"Модератор":"Читатель") <small>@Context.Items["ip"]</small></span>
+</div></header>
+<main class="wrap">
+@if(TempData["message"] is string message){<p class="notice" role="status">@message</p>}
+@RenderBody()
+</main>
+<footer class="wrap">Сигнал / Модерация контента <span>Вариант 05</span></footer>
+</body></html>

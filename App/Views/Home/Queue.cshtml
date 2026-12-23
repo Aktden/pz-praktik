@@ -1,0 +1,24 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Очередь"; }
+<div class="intro"><div><h1>Очередь жалоб <sup>@Model.Count()</sup></h1>
+<p>Приоритет равен числу открытых жалоб на публикацию, умноженному на вес причины.</p></div>
+<a class="link" href="/queue">Обновить ↻</a></div>
+<div class="grid captions"><span>Приоритет</span><span>Публикация</span><span>Жалоба</span><span>Решение</span></div>
+@if(!Model.Any()){<p class="empty">Вы разобрали все жалобы.</p>}
+@foreach(var c in Model){
+<article class="grid ticket">
+<div class="score"><b>@c.score</b><small>@c.opened × @c.weight</small></div>
+<div><small>@c.post / @@@c.author @(c.hidden?" / скрыта":"")</small><h3>@c.body</h3></div>
+<div><small>@c.id / @c.status</small><strong>@c.title</strong></div>
+<details><summary>Рассмотреть</summary>
+<form method="post" asp-antiforgery="true" action="/decide" class="stack">
+<input type="hidden" name="id" value="@c.id">
+<label>Модератор<select name="moderator">
+@foreach(var m in ViewBag.Mods){<option value="@m.id">@m.nick</option>}
+</select></label>
+<label>Вердикт<select name="choice"><option>Отклонить</option><option>Скрыть</option><option>Заблокировать</option></select></label>
+<small>Отклонить жалобу, скрыть публикацию или заблокировать автора.</small>
+<button>Подтвердить</button></form></details>
+</article>}
+<h2>Последние решения</h2>
+@foreach(var v in ViewBag.History){<div class="line"><strong>@v.complaint</strong><span>@v.nick</span><span>@v.choice</span></div>}

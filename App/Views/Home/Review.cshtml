@@ -1,0 +1,10 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Перепроверка"; }
+<h1>Перепроверка</h1><p>Скрытые публикации и материалы заблокированных авторов. Старые вердикты сохраняются.</p>
+@if(!Model.Any()){<p class="empty">Нет материалов для повторной проверки.</p>}
+@foreach(var p in Model){
+<article class="post"><small>@p.id / @@@p.author</small><h3>@p.body</h3>
+<form action="/review" method="post" asp-antiforgery="true" class="inline"><input type="hidden" name="id" value="@p.id">
+@if(p.hidden){<button name="mode" value="show">Отменить скрытие</button>}
+@if(p.blocked){<button name="mode" value="unban">Разблокировать автора</button>}
+<button name="mode" value="keep" class="plain">Оставить как есть</button></form></article>}

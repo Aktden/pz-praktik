@@ -1,0 +1,10 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Журнал"; }
+<h1>Журнал запросов</h1><p>Последние 200 совпадений. Время московское.</p>
+<form class="inline box" method="get" action="/audit">
+<label>Адрес<input name="ip" value="@Context.Request.Query["ip"]" placeholder="Любой IP"></label>
+<label>Код ответа<input type="number" name="code" value="@Context.Request.Query["code"]" placeholder="403"></label>
+<label>Действие<input name="action" value="@Context.Request.Query["action"]" placeholder="/report"></label>
+<button>Найти</button><a href="/audit">Сбросить</a></form>
+<div class="scroll"><table><thead><tr><th>Время</th><th>IP</th><th>Роль</th><th>Запрос</th><th>Код</th></tr></thead>
+<tbody>@foreach(var a in Model){<tr><td>@a.stamp</td><td>@a.ip</td><td>@a.role</td><td>@a.action</td><td class="@(a.code>=400?"error":"")">@a.code</td></tr>}</tbody></table></div>

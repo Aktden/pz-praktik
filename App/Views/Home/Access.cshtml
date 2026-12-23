@@ -1,0 +1,12 @@
+@model IEnumerable<dynamic>
+@{ ViewBag.Title="Доступ"; }
+<h1>Доступ по IP</h1><p>Чтобы продлить доступ, введите тот же адрес и новый срок. Время московское.</p>
+<form action="/access" method="post" asp-antiforgery="true" class="inline box">
+<label>IPv4 телефона<input required name="ip" placeholder="192.168.4.25"></label>
+<label>Устройство<input name="label" maxlength="60" placeholder="Телефон"></label>
+<label>Срок в часах<input type="number" min="1" max="168" value="24" name="hours" required></label>
+<button>Дать доступ</button></form>
+<h2>Привязки устройств</h2>
+<div class="scroll"><table><thead><tr><th>Адрес</th><th>Устройство</th><th>Роль</th><th>До</th><th>Последний запрос</th><th></th></tr></thead>
+<tbody>@foreach(var a in Model){<tr><td>@a.ip</td><td>@a.label</td><td>@a.role</td><td>@(a.until??"Бессрочно") @(a.expired==true?"Истёк":"")</td><td>@(a.seen??"—")</td>
+<td>@if(a.role=="Клиент"){<form method="post" asp-antiforgery="true" action="/access"><input type="hidden" name="ip" value="@a.ip"><button class="plain" name="remove" value="true">Удалить</button></form>}</td></tr>}</tbody></table></div>

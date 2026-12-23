@@ -1,0 +1,12 @@
+services:
+  checks:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /work
+    volumes:
+      - .:/src:ro
+    environment:
+      TEST_DB: "Host=db;Database=signal;Username=signal;Password=${DB_PASSWORD:-LocalSignal05}"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "cp -r /src/App /src/Tests /src/Signal.slnx . && dotnet test -c Release"]
